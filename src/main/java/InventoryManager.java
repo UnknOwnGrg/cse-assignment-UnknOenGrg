@@ -11,11 +11,17 @@ public class InventoryManager {
      * (potential defect: no check for negative)
      */
     public void addItem(String itemName, int quantity) {
-        if (stock.containsKey(itemName)) {
-            stock.put(itemName, stock.get(itemName) + quantity);
-        } else {
-            stock.put(itemName, quantity);
-        }
+    if (quantity <= 0) {
+        throw new IllegalArgumentException("Quantity must be positive.");
+    }
+
+    if (stock.containsKey(itemName)) {
+        stock.put(itemName, stock.get(itemName) + quantity);
+    } else {
+        stock.put(itemName, quantity);
+    }
+
+
     }
 
     /**
