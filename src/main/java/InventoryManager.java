@@ -24,12 +24,24 @@ public class InventoryManager {
      * @param quantity The quantity to remove.
      * (potential defect: no exception for non-existent item or insufficient stock)
      */
-    public void removeItem(String itemName, int quantity) {
-        if (stock.containsKey(itemName)) {
-            stock.put(itemName, stock.get(itemName) - quantity);
-        }
 
+    public void removeItem(String itemName, int quantity) {
+    if (quantity <= 0) {
+        throw new IllegalArgumentException("Quantity should be positive.");
     }
+
+    if (!stock.containsKey(itemName)) {
+        throw new IllegalArgumentException("Item does not exists.");
+    }
+
+    int currentStock = stock.get(itemName);
+    if (currentStock < quantity) {
+        throw new IllegalArgumentException("Insufficient stock to remove.");
+    }
+
+    stock.put(itemName, currentStock - quantity);
+}
+
 
     /**
      * Gets the current quantity of an item.
